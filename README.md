@@ -46,3 +46,10 @@ The React app instantiates `src/lib/spacetimeClient.ts` by reading the `VITE_*` 
 
 - `@zed-industries/spacetime` is declared as an optional dependency; install or replace it with the appropriate SDK when the package becomes available in your registry.
 - Follow `spacetime-best-practices` for reducers/metrics and run `codex run impeccable-ui-style --task "review dashboard spacing"` when iterating on the layout.
+
+## Cloudflare deployment
+
+- **Project:** `alfred-portfolio-dashboard` (Cloudflare Pages, master branch). The last manual upload created the deployment `https://0a003b14.alfred-portfolio-dashboard.pages.dev` so you can preview the current UI until the next cron run.
+- **Automation script:** `scripts/deploy-pages.sh` runs `npm run build`, zips `dist/`, and calls `skills/cloudflare-compute/scripts/manage_compute.py deploy-pages --project alfred-portfolio-dashboard --branch master`. Keep the Cloudflare tokens under `.openclaw/secrets/` so the helper can talk to the right account.
+- **Cron job:** `portfolio-dashboard-cf-deploy` (cron expr `*/30 * * * *`, ID `c960e751-a516-41f0-8eab-7ad91b401b2e`), delivered by the `codex` agent. Every 30 minutes it runs `./scripts/deploy-pages.sh` inside the repo so Cloudflare always reflects the latest build. The job will report success/failure and the latest deployment URL.
+
